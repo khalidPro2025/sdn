@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  vxlan-ovs-sdn:
+    build: ./vxlan-ovs-sdn
+    container_name: vxlan-ovs-sdn
+    privileged: true
+    network_mode: host
+    restart: unless-stopped
+    environment:
+      BRIDGE_NAME: br-vx
+      VXLAN_KEY: 100
+      WAN_IF: enp0s3
+      LOCAL_IP: 192.168.1.19
+      PEERS: 192.168.1.9
+      MTU: 1450
+      OF_VERSION: OpenFlow13
+      ODL_ADDR: 192.168.1.19:6653
+      OF_SSL: "false"
+    volumes:
+      - ./ovs-db:/etc/openvswitch       
+      - ./ovs-log:/var/log/openvswitch   
+      - /lib/modules:/lib/modules        
+      - /var/run/openvswitch:/var/run/openvswitch
+      - /var/run/docker.sock:/var/run/docker.sock
